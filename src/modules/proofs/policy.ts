@@ -1,0 +1,1 @@
+export function isAllowedProofMime(mime:string):boolean{return ['image/png','image/jpeg','image/webp'].includes(mime);}export function isSuspiciousPairCount(count:number):boolean{return count>10;}

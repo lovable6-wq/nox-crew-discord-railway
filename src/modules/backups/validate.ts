@@ -1,0 +1,1 @@
+export function validateBackupPayload(value:unknown):value is {roles:unknown[],channels:unknown[],createdAt:string}{if(!value||typeof value!=='object')return false;const v=value as Record<string,unknown>;return Array.isArray(v.roles)&&Array.isArray(v.channels)&&typeof v.createdAt==='string';}

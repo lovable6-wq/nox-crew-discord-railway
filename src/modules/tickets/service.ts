@@ -1,0 +1,3 @@
+import {prisma} from '../../db/client.js';
+export async function openTicket(guildId:string,userId:string,category:string,subject:string){const exists=await prisma.ticket.findFirst({where:{guildId,userId,category,status:'OPEN'}});if(exists)throw new Error('Ya tienes un ticket abierto de esta categoría.');return prisma.ticket.create({data:{guildId,userId,category,subject,status:'OPEN'}});}
+export async function closeTicket(ticketId:string,closedBy:string,reason:string){return prisma.ticket.updateMany({where:{id:ticketId,status:'OPEN'},data:{status:'CLOSED',closedBy,closeReason:reason,closedAt:new Date()}});}

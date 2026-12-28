@@ -1,0 +1,1 @@
+export const AUTOMOD_DEFAULTS={flood:{count:5,windowMs:5000,timeoutMs:300000},mentions:{max:5},caps:{ratio:.7,minLetters:10},emojis:{max:10},repeat:{maxRepeat:7},links:{allowInvites:false,allowShorteners:false}} as const;

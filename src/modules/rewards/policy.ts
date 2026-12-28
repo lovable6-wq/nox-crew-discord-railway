@@ -1,0 +1,1 @@
+export const REWARD_POINTS={like:1,save:2,comment:3,follow:3,share:4,feedback:5,valid_report:5,help_new:5,review:3,community:2,weekly_consistency:10} as const;export function clampDailyPoints(current:number,requested:number,max=40){return Math.max(0,Math.min(requested,max-current));}

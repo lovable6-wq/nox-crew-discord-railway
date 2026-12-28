@@ -1,0 +1,1 @@
+export class SerialQueue {private tail=Promise.resolve();constructor(private readonly pauseMs=250){} run<T>(job:()=>Promise<T>):Promise<T>{const next=this.tail.then(async()=>{const value=await job();if(this.pauseMs)await new Promise(r=>setTimeout(r,this.pauseMs));return value;});this.tail=next.then(()=>undefined,()=>undefined);return next;}}

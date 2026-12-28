@@ -1,0 +1,2 @@
+import {prisma} from '../../db/client.js';
+export async function completeLesson(lessonId:string,userId:string,submissionUrl:string){const lesson=await prisma.academyLesson.findUnique({where:{id:lessonId}});if(!lesson||!lesson.active)throw new Error('Lección no disponible.');return prisma.lessonCompletion.upsert({where:{lessonId_userId:{lessonId,userId}},create:{lessonId,userId,submissionUrl},update:{submissionUrl}});}

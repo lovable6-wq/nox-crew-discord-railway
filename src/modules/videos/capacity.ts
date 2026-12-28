@@ -1,0 +1,1 @@
+export function videoCap(roles:Set<string>):number{if(roles.has('BOOSTER')||roles.has('TOP'))return 6;if(roles.has('ELITE'))return 5;return 4;}export function remainingInWindow(count:number,cap:number):number{return Math.max(0,cap-count);}

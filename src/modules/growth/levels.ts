@@ -1,0 +1,1 @@
+export type Level='NOVATO'|'ACTIVO'|'PRO'|'ELITE';export function levelFor(points:number):Level{if(points>=500)return 'ELITE';if(points>=250)return 'PRO';if(points>=75)return 'ACTIVO';return 'NOVATO';}export function streakBonus(days:number):number{return days>=7?5:0;}

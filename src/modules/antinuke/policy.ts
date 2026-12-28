@@ -1,0 +1,1 @@
+export const HUMAN_REVIEW_ACTIONS=['CHANNEL_DELETE','ROLE_DELETE','GUILD_BAN_ADD','GUILD_KICK','WEBHOOK_CREATE','BOT_ADD','GUILD_UPDATE'];export function requiresHumanReview(action:string){return HUMAN_REVIEW_ACTIONS.includes(action);}

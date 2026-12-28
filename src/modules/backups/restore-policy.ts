@@ -1,0 +1,1 @@
+export function canRestore(actorId:string,guildOwnerId:string,confirmations:number):boolean{return actorId===guildOwnerId&&confirmations>=2;}export const BACKUP_LIMITATIONS=['Los mensajes no se restauran.','Los canales y roles recreados reciben IDs nuevos.','Los permisos se deben revisar manualmente después de restaurar.'];

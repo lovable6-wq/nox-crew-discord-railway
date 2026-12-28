@@ -1,0 +1,1 @@
+export function requiresManualReview(accountCreatedAt:Date,hasAvatar:boolean,raid:boolean,now=new Date()):boolean{return now.getTime()-accountCreatedAt.getTime()<3*86400000||!hasAvatar||raid;}

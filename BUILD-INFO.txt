@@ -1,0 +1,4 @@
+NOX CREW build 1.0.4
+Files: 96
+Uncompressed project bytes: 139625
+Threshold 100 KiB (102400 bytes): True

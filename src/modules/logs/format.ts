@@ -1,0 +1,1 @@
+export function auditLine(input:{actor:string,action:string,target?:string,reason?:string}){return [`**${input.action}**`, `Actor: ${input.actor}`,input.target?`Objetivo: ${input.target}`:null,input.reason?`Motivo: ${input.reason}`:null].filter(Boolean).join(' · ');}

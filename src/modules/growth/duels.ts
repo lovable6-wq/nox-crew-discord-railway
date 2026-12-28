@@ -1,0 +1,2 @@
+import {prisma} from '../../db/client.js';
+export async function createDuel(guildId:string,userA:string,userB:string,topic:string){if(userA===userB)throw new Error('Un duelo requiere dos participantes distintos.');const pending=await prisma.duel.findFirst({where:{guildId,status:{in:['PENDING','ACTIVE']},OR:[{userA},{userB}]}});if(pending)throw new Error('Uno de los participantes ya tiene un duelo pendiente.');return prisma.duel.create({data:{guildId,userA,userB,topic,dueAt:new Date(Date.now()+72*3600000)}});}

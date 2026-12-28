@@ -1,0 +1,1 @@
+export function makeCaptcha(random=Math.random){const options=['🌙','⭐','🔥','⚡'];for(let i=options.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[options[i],options[j]]=[options[j]!,options[i]!];}return {answer:'🌙',options};}export function captchaPassed(answer:string,submitted:string){return answer===submitted;}

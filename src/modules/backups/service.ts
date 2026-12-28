@@ -1,0 +1,2 @@
+import {prisma} from '../../db/client.js';import type {Guild} from 'discord.js';
+export async function createBackup(guild:Guild,createdBy:string){const roles=guild.roles.cache.filter(r=>r.id!==guild.id).map(r=>({id:r.id,name:r.name,color:r.color,permissions:r.permissions.bitfield.toString(),position:r.position,mentionable:r.mentionable,hoist:r.hoist}));const channels=guild.channels.cache.map(c=>({id:c.id,name:c.name,type:c.type,parentId:c.parentId}));return prisma.backup.create({data:{guildId:guild.id,createdBy,payload:{roles,channels,createdAt:new Date().toISOString()}}});}

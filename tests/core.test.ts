@@ -1,0 +1,4 @@
+import {describe,it,expect} from 'vitest';import {isTikTokUrl} from '../src/utils/tiktok.js';import {inspectMessage} from '../src/modules/automod/service.js';import {registerJoin,clearRaid} from '../src/modules/antiraid/service.js';
+describe('validación de TikTok',()=>{it('acepta URL canónica',()=>expect(isTikTokUrl('https://www.tiktok.com/@demo/video/123456')).toBe(true));it('rechaza dominio ajeno',()=>expect(isTikTokUrl('https://example.com/video/1')).toBe(false));});
+describe('AutoMod',()=>{it('detecta invitaciones',()=>expect(inspectMessage('entra discord.gg/abc')).toContain('INVITE'));it('no marca texto normal',()=>expect(inspectMessage('Hola comunidad, buen video')).toEqual([]));});
+describe('anti-raid',()=>{it('activa umbral',()=>{clearRaid();let result;for(let n=0;n<10;n++)result=registerJoin(1000+n,10,10000);expect(result?.active).toBe(true);clearRaid();});});

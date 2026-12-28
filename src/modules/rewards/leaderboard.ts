@@ -1,0 +1,1 @@
+import {prisma} from '../../db/client.js';export async function weeklyTop(guildId:string,from:Date,to:Date){const rows=await prisma.pointsLedger.groupBy({by:['userId'],where:{guildId,createdAt:{gte:from,lte:to}},_sum:{amount:true},orderBy:{_sum:{amount:'desc'}},take:10});return rows.map((r,index)=>({userId:r.userId,points:r._sum.amount??0,position:index+1}));}
